@@ -5,9 +5,15 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import RiskScoreBadge from "../../../components/RiskScoreBadge";
 
+type SnapshotResult = {
+  riskScore: number;
+  riskLevel: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+  evidence: string[];
+};
+
 export default function RiskSnapshotPage() {
   const [clause, setClause] = useState("");
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState<SnapshotResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -29,15 +35,26 @@ export default function RiskSnapshotPage() {
         body: JSON.stringify({ clause })
       });
 
-      const data = await response.json().catch(() => ({}));
+      const data = (await response.json().catch(() => ({}))) as Partial<SnapshotResult> & {
+        error?: string;
+      };
 
       if (!response.ok) {
         throw new Error(data?.error || "Unexpected error analyzing clause.");
       }
 
-      setResult(data);
-    } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      if (
+        typeof data.riskScore === "number" &&
+        typeof data.riskLevel === "string" &&
+        Array.isArray(data.evidence)
+      ) {
+        setResult(data as SnapshotResult);
+      } else {
+        throw new Error("Unexpected response format from analyzer.");
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setError(msg);
     } finally {
       setIsLoading(false);
     }

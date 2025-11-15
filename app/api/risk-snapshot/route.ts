@@ -131,7 +131,7 @@ function analyzeClause(rawClause: unknown): AnalysisResult {
   if (score < 0) score = 0;
   if (score > 100) score = 100;
 
-  let riskLevel = "LOW";
+  let riskLevel: AnalysisResult["riskLevel"] = "LOW";
   if (score >= 75) {
     riskLevel = "CRITICAL";
   } else if (score >= 50) {
