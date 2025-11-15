@@ -94,7 +94,13 @@ const POSITIVE_SIGNALS = [
   }
 ];
 
-function analyzeClause(rawClause) {
+interface AnalysisResult {
+  riskScore: number;
+  riskLevel: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+  evidence: string[];
+}
+
+function analyzeClause(rawClause: unknown): AnalysisResult {
   const text = String(rawClause || "").trim();
 
   if (!text) {
@@ -141,7 +147,7 @@ function analyzeClause(rawClause) {
   };
 }
 
-export async function POST(request) {
+export async function POST(request: Request) {
   try {
     const body = await request.json();
     const clause = body?.clause;

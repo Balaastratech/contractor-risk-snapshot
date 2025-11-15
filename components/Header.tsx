@@ -15,6 +15,9 @@ export default function Header() {
           </span>
         </Link>
         <nav className="hidden text-xs text-slate-400 sm:flex sm:items-center sm:gap-4">
+          <Link href="/feedback" className="hover:text-slate-100">
+            Feedback
+          </Link>
           <a
             href="#"
             className="hover:text-slate-100"

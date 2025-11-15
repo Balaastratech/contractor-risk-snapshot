@@ -1,0 +1,1 @@
+This is a placeholder note. Replace this file by adding a real 1200x630 PNG named `og.png` to the `public/` folder for rich social previews.
